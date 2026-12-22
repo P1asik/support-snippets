@@ -1,0 +1,12 @@
+.DS_Store
+*.zip
+.env*
+node_modules/
+*.log
+*.pem
+*.key
+*.pub
+*.ppk
+*.exe
+*.csv
+*.xlsx
