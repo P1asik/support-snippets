@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Support Snippets</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><img id="logo" width="100" src="icons/dark.svg" alt="Plasik"><h1>Support Snippets</h1>
+<button id="theme"></button><button id="lang"></button></header>
+<main>
+<form id="search">
+<input id="query" placeholder="ID" aria-label="ID" required autocomplete="off">
+<button class="action" data-t="Найти в таблице|Find in table"></button>
+<button type="button" id="demo" data-t="Пример|Demo"></button>
+<button type="button" id="clear" data-t="Очистить|Clear"></button>
+</form>
+<div id="info" role="status"></div>
+<div id="matches"></div>
+<div class="cols">
+<section><h2 data-t="Заявка|Ticket"></h2><div id="fields"></div></section>
+<section><h2 data-t="Шаблон ответа|Reply template"></h2>
+<div class="row"><select id="templates" aria-label="Templates"></select><button id="star"></button></div>
+<div class="row controls">
+<button id="edit" data-t="Изменить|Edit"></button>
+<button id="add" data-t="Создать|New"></button>
+<button id="reset"></button></div>
+<div id="output">
+<h2 data-t="Предпросмотр|Preview"></h2>
+<textarea readonly id="preview" aria-label="Preview"></textarea>
+<div id="check" role="status"></div>
+<button class="action" id="copy" data-t="Скопировать ответ|Copy reply"></button></div>
+<div id="editor" hidden>
+<input id="title" aria-label="Title" maxlength="80">
+<textarea id="body" aria-label="Template"></textarea>
+<small id="tokens"></small>
+<div class="row"><button class="action" id="save" data-t="Сохранить|Save"></button>
+<button id="cancel" data-t="Отмена|Cancel"></button></div></div>
+</section></div>
+</main>
+<script src="core.js"></script><script src="popup.js"></script>
+</body></html>
