@@ -1,8 +1,8 @@
 [Русский](README.md)
 
-# Support Snippets
+# Support Snippets for Confluence
 
-A Chrome extension for drafting support replies. Look up a ticket in an HTML table, review the populated template and copy the result. You decide when and where to send it.
+A Chrome extension designed **exclusively for Confluence**. Find a ticket by ID in a table on the current Confluence page, review a draft and copy it without modifying the page.
 
 ![Plasik. Drafting a reply to a fictional report export ticket](assets/demo-en.png)
 
@@ -16,7 +16,9 @@ Open the popup, select **EN** and click **Demo**. Change the status or next step
 
 ## Look up a ticket
 
-Enter an ID and click **Find in table**. The extension reads HTML tables in accessible frames of the active tab. If several rows match, choose one. For virtualized tables, scroll to the ticket first. You can also fill in all fields manually.
+Open a Confluence page with a ticket table, enter an ID and click **Find in Confluence**. If several rows match, choose one. Only rows loaded on the page are searchable.
+
+Lookup recognizes `*.atlassian.net/wiki/` URLs or Confluence page metadata. Custom domains without this metadata are unsupported. The extension checks the main document and accessible same-origin TinyMCE editor frames.
 
 Choose a status update, a request for details, a shift handoff or a resolution check. Star a template to move it to the top. You can create templates, edit the defaults and reset them. Edits are stored separately for each language. Switching languages changes the UI and template, leaving the original ticket text untouched.
 
@@ -39,4 +41,4 @@ Preferences, favorites, template selection and manually saved templates persist 
 
 ## Verify
 
-Run `python -m http.server 8080 --bind 127.0.0.1` from the repository root and open the [sample table](http://127.0.0.1:8080/tests/demo.html). Search for `T-104` for a single match or `T-202` for a choice of two rows. Run `node --test tests/core.test.js` with Node.js 20+ to test matching and substitution.
+Copy the [sample table](tests/demo.html) to a test page in Confluence. Search that page for `T-104` for one match or `T-202` for two. Run `node --test tests/core.test.js` with Node.js 20+ to test matching and substitution.

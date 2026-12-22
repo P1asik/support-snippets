@@ -16,6 +16,17 @@ function render(body, data) {
 
 // Injected as a standalone function. Only matching records leave the page.
 function findRows(query) {
+  const {hostname, pathname, protocol} = location;
+  const cloud = hostname.endsWith(".atlassian.net") && /^\/wiki(?:\/|$)/.test(pathname);
+  const product = document.querySelector('meta[name="ajs-product-name"]')?.content || "";
+  const generator = document.querySelector('meta[name="generator"]')?.content || "";
+  const recognized = cloud || /^confluence$/i.test(product.trim())
+    || /^(?:Atlassian )?Confluence(?:\s|$)/i.test(generator.trim());
+  if (!/^https?:$/.test(protocol) || !recognized) return null;
+  const sources = [document];
+  for (const frame of document.querySelectorAll("iframe#wysiwygTextarea_ifr, iframe.tox-edit-area__iframe")) {
+    if (frame.contentDocument) sources.push(frame.contentDocument);
+  }
   const names = {
     id: ["id","номер","номер кейса","номер заявки","№","ticket id","case id","ticket","case","#"],
     customer: ["имя","клиент","name","customer","requester"],
@@ -26,7 +37,7 @@ function findRows(query) {
   };
   const clean = s => s.trim().toLowerCase().replace(/\s+/g," ");
   const results = [];
-  for (const table of document.querySelectorAll("table")) {
+  for (const table of sources.flatMap(source=>Array.from(source.querySelectorAll("table")))) {
     const rows = Array.from(table.rows);
     const header = rows.findIndex(r => Array.from(r.cells).some(c => names.id.includes(clean(c.textContent))));
     if (header < 0) continue;

@@ -78,7 +78,7 @@ function localize(){
   for(const k of labels) $("label-"+k).textContent=fields[k][state.lang];
   theme();
   refresh();
-  info(tr("Укажи ID или заполни поля вручную.","Enter an ID or fill in the fields manually."));
+  info(tr("Открой страницу Confluence и введи ID заявки.","Open a Confluence page and enter a ticket ID."));
 }
 function edit(isNew){
   editing=isNew?{id:crypto.randomUUID(),title:"",body:""}:templates().find(t=>t.id===state.selected);
@@ -96,10 +96,11 @@ async function search(event){
   if(!query) return;
   try{
     const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
-    const frames=await chrome.scripting.executeScript({target:{tabId:tab.id,allFrames:true},func:findRows,args:[query]});
+    const frames=await chrome.scripting.executeScript({target:{tabId:tab.id},func:findRows,args:[query]});
     if(ticket!==version)return;
-    const matches=frames.flatMap(f=>f.result||[]);
-    if(!matches.length) return info(tr("ID не найден в доступных HTML-таблицах.","No matching ID in accessible HTML tables."),true);
+    const matches=frames[0]?.result;
+    if(!Array.isArray(matches)) return info(tr("Страница Confluence не распознана. Поиск доступен только в Confluence.","Page not recognized. Lookup is available only in Confluence."),true);
+    if(!matches.length) return info(tr("ID не найден в таблицах Confluence.","No matching ID in Confluence tables."),true);
     function choose(row) {
       fill(row);
       info(tr("Заявка загружена. Проверь текст перед отправкой.","Ticket loaded. Review before sending."));
@@ -114,7 +115,7 @@ async function search(event){
       $("matches").append(btn);
     });
   }catch{
-    if(ticket===version)info(tr("Не удалось прочитать вкладку. Открой страницу с таблицей или введи данные вручную.","Cannot read this tab. Open a table or enter the ticket manually."),true);
+    if(ticket===version)info(tr("Не удалось прочитать вкладку. Открой страницу Confluence с таблицей.","Cannot read this tab. Open a Confluence page with a table."),true);
   }
 }
 async function init(){
