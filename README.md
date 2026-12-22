@@ -4,7 +4,11 @@
 
 Расширение Chrome для работы с заявками **только в Confluence**. Находит строку по ID в таблице открытой страницы и готовит черновик ответа. Текст можно проверить и скопировать. Страница остаётся без изменений.
 
-![Plasik. Подготовка ответа на вымышленную заявку об экспорте отчёта](assets/demo.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/confluence-ru-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/confluence-ru-light.png">
+  <img src="assets/confluence-ru-dark.png" width="770" alt="Support Snippets for Confluence. Пример ответа по заявке T-104">
+</picture>
 
 ## Установка
 

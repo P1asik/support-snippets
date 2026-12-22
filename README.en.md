@@ -4,7 +4,11 @@
 
 A Chrome extension designed **exclusively for Confluence**. Find a ticket by ID in a table on the current Confluence page, review a draft and copy it without modifying the page.
 
-![Plasik. Drafting a reply to a fictional report export ticket](assets/demo-en.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/confluence-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/confluence-en-light.png">
+  <img src="assets/confluence-en-dark.png" width="770" alt="Support Snippets for Confluence. Example reply for ticket T-104">
+</picture>
 
 ## Install
 
