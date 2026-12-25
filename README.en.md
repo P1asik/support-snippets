@@ -2,6 +2,8 @@
 
 # Support Snippets for Confluence
 
+**Development period** · June–July 2026
+
 This Chrome extension finds a ticket by ID in a table on the current Confluence page and fills in a reply template. Review the fields and copy the draft without modifying the page.
 
 **Who it helps** · Support agents and on-call engineers who track tickets in Confluence and hand open cases to the next shift.
